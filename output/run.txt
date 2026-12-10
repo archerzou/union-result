@@ -1,0 +1,23 @@
+POST /bookings
+  free dates                 201 Created
+  unknown apartment          404 Not Found {"apartmentId":"99999999-9999-9999-9999-999999999999"}
+  dates already taken        409 Conflict {"start":"2026-12-12","end":"2026-12-14"}
+  one night, minimum is two  400 Bad Request {"minimumNights":2}
+  end before start           400 Bad Request {"message":"The end date must be after the start date"}
+
+POST /bookings/unmapped
+  unknown apartment          200 OK {"apartmentId":"99999999-9999-9999-9999-999999999999"}
+  dates already taken        200 OK {"start":"2026-12-12","end":"2026-12-14"}
+  one night, minimum is two  200 OK {"minimumNights":2}
+  end before start           200 OK {"message":"The end date must be after the start date"}
+
+Callers the compiler does not check, given a StayTooShort
+  switch statement           not handled
+  if chain                   not handled
+  discard arm                not handled
+
+default(ReserveBookingError)
+  is a struct                True
+  Value is null              True
+  switch expression          throws SwitchExpressionException
+  switch with a null arm     no case
